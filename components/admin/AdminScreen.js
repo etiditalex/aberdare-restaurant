@@ -18,12 +18,14 @@ const NAV = [
 ];
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+let rememberedDesk = null;
+let rememberedAt = 0;
 
 export default function AdminScreen() {
   const pathname = usePathname();
   const router = useRouter();
   const view = pathname === "/admin" ? "dashboard" : pathname.split("/")[2] || "dashboard";
-  const [state, setState] = useState(null);
+  const [state, setState] = useState(rememberedDesk);
   const [query, setQuery] = useState("");
   const [dark, setDark] = useState(false);
   const [bell, setBell] = useState(false);
@@ -33,7 +35,11 @@ export default function AdminScreen() {
   const [notice, setNotice] = useState("");
   const [problem, setProblem] = useState("");
 
-  async function load() {
+  async function load(force = false) {
+    if (!force && rememberedDesk && Date.now() - rememberedAt < 20000) {
+      setState(rememberedDesk);
+      return;
+    }
     try {
       const response = await fetch("/api/admin/state");
       const data = await response.json().catch(() => null);
@@ -46,6 +52,8 @@ export default function AdminScreen() {
         return;
       }
       setProblem("");
+      rememberedDesk = data;
+      rememberedAt = Date.now();
       setState(data);
     } catch {
       setProblem("The desk could not load.");
@@ -81,7 +89,7 @@ export default function AdminScreen() {
       body: JSON.stringify({ status }),
     });
     setNotice(status === "accepted" ? "Order accepted." : "Order rejected.");
-    await load();
+    await load(true);
   }
 
   if (!state) {
@@ -179,11 +187,11 @@ export default function AdminScreen() {
             ) : null}
             {view === "orders" ? <Orders rows={filtered.filter((item) => item.source !== "website")} onStatus={setStatus} onView={setDetail} /> : null}
             {view === "inquiries" ? <Inquiries rows={filtered.filter((item) => item.source === "website")} onStatus={setStatus} onView={setDetail} /> : null}
-            {view === "menu" ? <MenuDesk items={state.menu} query={query} onChange={load} /> : null}
-            {view === "staff" ? <StaffDesk people={state.staff} onChange={load} /> : null}
+            {view === "menu" ? <MenuDesk items={state.menu} query={query} onChange={() => load(true)} /> : null}
+            {view === "staff" ? <StaffDesk people={state.staff} onChange={() => load(true)} /> : null}
             {view === "transactions" ? <Transactions rows={state.transactions} query={query} /> : null}
             {view === "reports" ? <Reports state={state} /> : null}
-            {view === "settings" ? <Settings state={state} onChange={load} /> : null}
+            {view === "settings" ? <Settings state={state} onChange={() => load(true)} /> : null}
           </div>
         </section>
       </div>

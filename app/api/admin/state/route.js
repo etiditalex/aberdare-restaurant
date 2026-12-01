@@ -6,9 +6,8 @@ export const runtime = "nodejs";
 
 export async function GET() {
   try {
-    const admin = await currentAdmin();
+    const [admin, state] = await Promise.all([currentAdmin(), getAdminState()]);
     if (!admin) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
-    const state = await getAdminState();
     return NextResponse.json({ ...state, admin });
   } catch (error) {
     const raw = String(error?.message || "The desk could not load.").replace(/\s+/g, " ").trim();

@@ -1,6 +1,4 @@
--- Dashboard logins live in Supabase Auth (Authentication → Users).
--- The email is the username. Do not store those passwords in these tables.
--- The first admin is added in the Supabase dashboard. Further logins are created from Settings.
+-- Dashboard logins live in Supabase Auth. The email is the username.
 
 create table if not exists menu_items (
   id text primary key,
@@ -70,4 +68,4 @@ alter table transactions enable row level security;
 alter table app_settings enable row level security;
 alter table admin_sessions enable row level security;
 
-grant all privileges on table menu_items, inquiries, staff, transactions, app_settings, admin_sessions to service_role;
+grant all privileges on table menu_items, inquiries, staff, transactions, app_settings, admin_sessions to service_role
