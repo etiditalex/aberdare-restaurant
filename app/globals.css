@@ -65,6 +65,7 @@ textarea {
   align-items: center;
   padding: 0 22px 0 18px;
   gap: 12px;
+  min-width: 0;
 }
 
 .logo-link {
@@ -119,6 +120,10 @@ textarea {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 0 0 auto;
+  margin-left: 8px;
+  position: relative;
+  z-index: 2;
 }
 
 .whatsapp {
@@ -634,12 +639,14 @@ textarea {
 
 .menu-item-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 14px;
+  min-width: 0;
 }
 
 .menu-item h3 {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   color: var(--white);
   font-size: 20px;
@@ -834,6 +841,10 @@ textarea {
   .menu-hero {
     min-height: 440px;
     padding: 56px 18px;
+  }
+
+  .menu-body {
+    width: calc(100% - 28px);
   }
 
   .menu-sheet {
