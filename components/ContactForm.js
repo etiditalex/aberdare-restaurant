@@ -17,7 +17,7 @@ export default function ContactForm() {
     }));
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     if (!fields.name.trim() || !fields.email.trim() || !fields.message.trim()) {
       setError("Please add your name, email, and a message.");
@@ -28,6 +28,22 @@ export default function ContactForm() {
       return;
     }
     setError("");
+    const response = await fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "contact",
+        customerName: fields.name.trim(),
+        email: fields.email.trim(),
+        phone: fields.phone.trim(),
+        subject: "Website enquiry",
+        message: fields.message.trim(),
+      }),
+    });
+    if (!response.ok) {
+      setError("The message could not be saved. Please call the restaurant.");
+      return;
+    }
     setSent(true);
   }
 

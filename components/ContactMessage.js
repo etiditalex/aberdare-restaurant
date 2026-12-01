@@ -15,7 +15,7 @@ export default function ContactMessage() {
     setFields((current) => ({ ...current, [name]: value }));
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     if (!fields.name.trim()) {
       setError("Please add your name.");
@@ -26,6 +26,21 @@ export default function ContactMessage() {
       return;
     }
     setError("");
+    const response = await fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "contact",
+        customerName: fields.name.trim(),
+        email: fields.email.trim(),
+        subject: fields.subject.trim(),
+        message: fields.message.trim(),
+      }),
+    });
+    if (!response.ok) {
+      setError("The message could not be saved. Please call the restaurant.");
+      return;
+    }
     setSent(true);
   }
 

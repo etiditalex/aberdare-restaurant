@@ -91,7 +91,7 @@ export default function ReservationBooker() {
     setFields((current) => ({ ...current, [name]: value }));
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     if (!fields.first.trim() || !fields.last.trim() || !fields.phone.trim()) {
       setError("Please add your name and phone number.");
@@ -102,6 +102,26 @@ export default function ReservationBooker() {
       return;
     }
     setError("");
+    const response = await fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "reservation",
+        customerName: `${fields.first.trim()} ${fields.last.trim()}`,
+        email: fields.email.trim(),
+        phone: fields.phone.trim(),
+        guests: Number(guests),
+        visitDate: date,
+        visitTime: time,
+        message: fields.notes.trim(),
+        subject: "Reservation",
+        paymentType: "Unpaid",
+      }),
+    });
+    if (!response.ok) {
+      setError("The reservation could not be saved. Please call the restaurant.");
+      return;
+    }
     setStep("done");
   }
 

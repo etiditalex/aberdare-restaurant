@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Cormorant_Garamond } from "next/font/google";
 import { photo } from "@/lib/site";
-import { menuSections } from "@/lib/menu";
+import { getMenuSections } from "@/lib/store";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -14,10 +14,13 @@ export const metadata = {
     "Nyama choma, mbuzi, fish, pilau, and fresh juices at Aberdare Restaurant in Nyali.",
 };
 
+export const dynamic = "force-dynamic";
+
 const feast =
   "v1796106517/107053663_575070349824184_1194657222805835940_n_j9y4fl.jpg";
 
-export default function MenuPage() {
+export default async function MenuPage() {
+  const menuSections = await getMenuSections();
   return (
     <main className={`menu-page ${display.className}`}>
       <section

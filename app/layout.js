@@ -1,6 +1,5 @@
 import { Lato, Raleway } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import SiteChrome from "@/components/SiteChrome";
 import "./globals.css";
 
 const lato = Lato({
@@ -25,9 +24,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${lato.variable} ${raleway.variable}`}>
       <body>
-        <Header />
-        {children}
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
