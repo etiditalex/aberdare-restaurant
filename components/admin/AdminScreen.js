@@ -31,18 +31,33 @@ export default function AdminScreen() {
   const [range, setRange] = useState(8);
   const [detail, setDetail] = useState(null);
   const [notice, setNotice] = useState("");
+  const [problem, setProblem] = useState("");
 
   async function load() {
-    const response = await fetch("/api/admin/state");
-    if (response.status === 401) {
-      router.push("/admin/login");
-      return;
+    try {
+      const response = await fetch("/api/admin/state");
+      const data = await response.json().catch(() => null);
+      if (response.status === 401) {
+        router.push("/admin/login");
+        return;
+      }
+      if (!response.ok || !data?.settings || !Array.isArray(data.inquiries)) {
+        setProblem(data?.error || "The desk could not load.");
+        return;
+      }
+      setProblem("");
+      setState(data);
+    } catch {
+      setProblem("The desk could not load.");
     }
-    setState(await response.json());
   }
 
   useEffect(() => {
-    setDark(window.localStorage.getItem("aberdare-admin-theme") === "dark");
+    try {
+      setDark(window.localStorage.getItem("aberdare-admin-theme") === "dark");
+    } catch {
+      // The desk still opens when the browser blocks storage.
+    }
     load();
   }, []);
 
@@ -70,7 +85,12 @@ export default function AdminScreen() {
   }
 
   if (!state) {
-    return <main className="admin">Loading the kitchen desk…</main>;
+    return (
+      <main className="admin">
+        <p>{problem || "Loading the kitchen desk…"}</p>
+        {problem ? <button className="act accept" type="button" onClick={load}>Try again</button> : null}
+      </main>
+    );
   }
 
   const pending = state.inquiries.filter((item) => item.source === "website" && item.status === "pending");
@@ -145,6 +165,7 @@ export default function AdminScreen() {
             </div>
           </header>
           <div className="admin-content">
+            {state.databaseError ? <p className="desk-error">{state.databaseError}</p> : null}
             {notice ? <p>{notice}</p> : null}
             {view === "dashboard" ? (
               <Dashboard
