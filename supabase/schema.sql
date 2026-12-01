@@ -69,3 +69,5 @@ alter table staff enable row level security;
 alter table transactions enable row level security;
 alter table app_settings enable row level security;
 alter table admin_sessions enable row level security;
+
+grant all privileges on table menu_items, inquiries, staff, transactions, app_settings, admin_sessions to service_role;
