@@ -118,8 +118,9 @@ export default function ReservationBooker() {
         paymentType: "Unpaid",
       }),
     });
+    const result = await response.json().catch(() => null);
     if (!response.ok) {
-      setError("The reservation could not be saved. Please call the restaurant.");
+      setError(result?.error || "The reservation could not be saved. Please call the restaurant.");
       return;
     }
     setStep("done");

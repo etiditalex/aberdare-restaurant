@@ -40,8 +40,9 @@ export default function ContactForm() {
         message: fields.message.trim(),
       }),
     });
+    const result = await response.json().catch(() => null);
     if (!response.ok) {
-      setError("The message could not be saved. Please call the restaurant.");
+      setError(result?.error || "The message could not be saved. Please call the restaurant.");
       return;
     }
     setSent(true);
