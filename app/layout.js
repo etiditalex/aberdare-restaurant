@@ -1,18 +1,6 @@
-import { Lato, Raleway } from "next/font/google";
 import SiteChrome from "@/components/SiteChrome";
+import { lato, raleway } from "@/lib/fonts";
 import "./globals.css";
-
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
-  variable: "--font-lato",
-});
-
-const raleway = Raleway({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-raleway",
-});
 
 export const metadata = {
   title: "Aberdare Restaurant Nyali",

@@ -1,13 +1,7 @@
 import Link from "next/link";
-import { Cormorant_Garamond } from "next/font/google";
 import ContactMessage from "@/components/ContactMessage";
+import { display } from "@/lib/fonts";
 import { images, phones, photo } from "@/lib/site";
-
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--contact-display",
-});
 
 export const metadata = {
   title: "Contact Us | Aberdare Restaurant Nyali",

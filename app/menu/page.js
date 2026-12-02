@@ -1,12 +1,7 @@
 import Link from "next/link";
-import { Cormorant_Garamond } from "next/font/google";
+import { display } from "@/lib/fonts";
 import { photo } from "@/lib/site";
 import { getMenuSections } from "@/lib/store";
-
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
 
 export const metadata = {
   title: "Our Menu | Aberdare Restaurant Nyali",

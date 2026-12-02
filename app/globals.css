@@ -1233,7 +1233,7 @@ textarea {
 
 .contact-hero h1,
 .contact-page h2 {
-  font-family: var(--contact-display), "Times New Roman", serif;
+  font-family: var(--font-display), "Times New Roman", serif;
   font-weight: 600;
   color: var(--white);
   letter-spacing: 0;
@@ -1483,7 +1483,7 @@ textarea {
 
 .about-hero h1,
 .about-page h2 {
-  font-family: var(--about-display), "Times New Roman", serif;
+  font-family: var(--font-display), "Times New Roman", serif;
   font-weight: 600;
   color: var(--white);
   letter-spacing: 0;
